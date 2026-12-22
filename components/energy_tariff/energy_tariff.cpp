@@ -29,7 +29,7 @@ class TariffTile : public tessera::Tile {
     lv_obj_set_size(chart_, width_, height_);
     lv_obj_set_style_line_width(chart_, 2, 0);
     lv_obj_set_style_line_rounded(chart_, true, 0);
-    lv_obj_set_style_line_color(chart_, theme::ACCENT, 0);
+    lv_obj_set_style_line_color(chart_, ui::color(theme::ACCENT), 0);
     lv_obj_set_style_line_opa(chart_, LV_OPA_COVER, 0);
     lv_obj_set_style_bg_opa(chart_, LV_OPA_TRANSP, 0);
     lv_obj_set_style_border_width(chart_, 0, 0);
@@ -53,7 +53,7 @@ class TariffTile : public tessera::Tile {
 
   void on_tick(uint32_t) override {
     const int top = ui::line_height(Font::BODY) + 2;
-    const int bottom = std::max(top + 1, height_ - ui::line_height(Font::SMALL) - 3);
+    const int bottom = std::max(top + 1, height_ - ui::line_height(Font::BODY) - 3);
     ui::set_text(title_, "Energy price");
     if (!ready_) {
       ui::set_text(status_, sensor_.empty() ? "Choose a price sensor" : "No price data");
@@ -83,7 +83,7 @@ class TariffTile : public tessera::Tile {
   }
 
   void on_theme() override {
-    if (chart_ != nullptr) lv_obj_set_style_line_color(chart_, theme::ACCENT, 0);
+    if (chart_ != nullptr) lv_obj_set_style_line_color(chart_, ui::color(theme::ACCENT), 0);
     if (title_ != nullptr) ui::set_color(title_, theme::MUTED);
     if (status_ != nullptr) ui::set_color(status_, theme::MUTED);
   }
@@ -108,7 +108,7 @@ class TariffTile : public tessera::Tile {
   int width_ = 0, height_ = 0;
   std::string sensor_;
   std::vector<float> values_;
-  lv_point_t points_[kMaxPoints]{};
+  lv_point_precise_t points_[kMaxPoints]{};
   bool ready_ = false;
   lv_obj_t *title_{}, *chart_{}, *status_{};
 };
