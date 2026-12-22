@@ -1,0 +1,29 @@
+# The manifest: who made the plugin, what it may do, and what the Tessera app shows. It holds no code and no words:
+# every name, label and hint below is a key into translations/<language>.json, part "app".
+# Every field is explained in docs/MANIFEST.md. Start a plugin of your own with: python3 tools/new_plugin.py <id>
+id: energy_tariff
+version: 0.1.0
+api: "0.15"
+icon: chart-line
+maintainer: your-github-name
+license: MIT
+# beta while it finds its feet, stable once people use it every day, example when it is there to learn from.
+stage: beta
+# What it is about, one or two of: time, weather, calendar, home, energy, travel, money, sports, news, media, photos,
+# fun, voice, tech (docs/MANIFEST.md, "What it is about"). None fits? Ask for a new topic in an issue of the plugins
+# repository.
+topics: [energy]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 4
+
+tiles:
+  - id: prices
+    name: tile_name
+    icon: chart-line
+    sizes: { min: 1x1, max: 3x2 }
+    memory: 900
+    example: tile_example
+    options:
+      - { id: sensor, kind: entity, domains: [sensor], attributes: [prices], label: sensor, hint: sensor_hint }

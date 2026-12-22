@@ -1,0 +1,12 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {},
+  "app": {
+    "name": "Energy tariff",
+    "summary": "Plots price forecasts from a Home Assistant sensor.",
+    "tile_name": "Price graph",
+    "tile_example": "Choose a price sensor",
+    "sensor": "Price sensor",
+    "sensor_hint": "Choose a sensor with a prices list containing time and value entries."
+  }
+}
