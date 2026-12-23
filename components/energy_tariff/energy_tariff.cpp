@@ -43,7 +43,9 @@ class TariffTile : public tessera::Tile {
   }
 
   void on_state(JsonObjectConst data) override {
-    JsonObjectConst entity = data["entities"][sensor_].as<JsonObjectConst>();
+    // Tessera keys entity-option updates by the option id ("sensor"), not
+    // by the selected Home Assistant entity id stored in sensor_.
+    JsonObjectConst entity = data["entities"]["sensor"].as<JsonObjectConst>();
     JsonArrayConst prices = entity["attributes"]["prices"].as<JsonArrayConst>();
     values_.clear();
     append_values(prices);
